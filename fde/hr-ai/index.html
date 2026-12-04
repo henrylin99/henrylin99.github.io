@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能招聘中台 · AI 版 · FDE 行业数字化中台</title>
+<meta name="description" content="从职位发布到入职转正的全流程招聘管理 + 内置 AI 助手——候选人、面试排期、Offer 审批、试用期考核、渠道效能全流程数字化，问 AI 就知道「招聘进展怎么样」。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="智能招聘中台 · AI 版 · FDE 行业数字化中台">
+<meta property="og:description" content="从职位发布到入职转正的全流程招聘管理 + 内置 AI 助手——候选人、面试排期、Offer 审批、试用期考核、渠道效能全流程数字化，问 AI 就知道「招聘进展怎么样」。">
+<meta property="og:url" content="https://chcc.blog/fde/hr-ai/">
+<meta property="og:image" content="https://chcc.blog/fde/hr-ai/img/01-dash.webp">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='PingFang SC,sans-serif' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg:#f1f5f9; --card:#fff; --line:#e2e8f0; --line-2:#cbd5e1;
+    --txt:#0f172a; --muted:#64748b; --faint:#94a3b8;
+    --accent:#1d4ed8; --accent-soft:#eff6ff; --hue:#d97706;
+    --r:12px; --r-sm:8px; --sh:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; }
+
+  /* ===== 顶栏 ===== */
+  .topbar { position:sticky; top:0; z-index:100; height:56px; background:rgba(255,255,255,.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; padding:0 26px; }
+  .brand { display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--txt); }
+  .brand .mark { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#2563eb,#1e3a8a); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; box-shadow:0 2px 8px rgba(29,78,216,.3); }
+  .brand b { display:block; font-size:14.5px; line-height:1.25; }
+  .brand small { display:block; font-size:11px; color:var(--muted); }
+  .topbar-meta { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  a.back { font-size:12.5px; color:var(--muted); text-decoration:none; border:1px solid var(--line-2); border-radius:var(--r-sm);
+    padding:5px 12px; transition:all .15s; white-space:nowrap; }
+  a.back:hover { color:var(--accent); border-color:#93c5fd; background:var(--accent-soft); }
+  .tb-trial { appearance:none; border:none; cursor:pointer; font:inherit; font-size:12.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:var(--r-sm); padding:6px 14px; transition:filter .15s; white-space:nowrap; }
+  .tb-trial:hover { filter:brightness(1.08); }
+
+  /* ===== Hero ===== */
+  .hero { background:linear-gradient(160deg,#0b1220,#101a30); color:#fff; padding:34px 26px 36px; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--hue) 34%,transparent),transparent 65%); pointer-events:none; }
+  .hero::after { content:""; position:absolute; left:-90px; bottom:-180px; width:360px; height:360px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--hue) 18%,transparent),transparent 65%); pointer-events:none; }
+  .hero-in { max-width:940px; margin:0 auto; position:relative; }
+  .h-title { display:flex; gap:18px; align-items:flex-start; }
+  .h-ico { width:58px; height:58px; border-radius:14px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; background:color-mix(in srgb,var(--hue) 26%,rgba(255,255,255,.06));
+    border:1px solid color-mix(in srgb,var(--hue) 55%,rgba(255,255,255,.2)); box-shadow:0 6px 20px color-mix(in srgb,var(--hue) 40%,transparent); }
+  .h-ico svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .hero h1 { font-size:24px; font-weight:700; letter-spacing:.01em; line-height:1.3; }
+  .hero .tagline { margin-top:7px; font-size:13.5px; color:#a8b7cf; line-height:1.7; }
+  .hero .tagline b { color:#dbe6f5; font-weight:650; }
+  .hero-chips { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .chip { font-size:12px; color:#c3d0e4; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+    border-radius:999px; padding:5px 13px; white-space:nowrap; }
+  .chip b { color:#fff; font-weight:650; }
+  .chip.ai { color:#fcd34d; border-color:rgba(252,211,77,.35); }
+  .hero-cta { display:flex; align-items:center; gap:12px; margin-top:22px; flex-wrap:wrap; }
+  .btn-demo { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#16a34a,#15803d); border-radius:10px; padding:11px 26px;
+    box-shadow:0 4px 14px rgba(22,163,74,.38); transition:transform .15s,box-shadow .15s; }
+  .btn-demo:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(22,163,74,.42); }
+  .btn-trial { appearance:none; border:none; cursor:pointer; font:inherit; font-size:14.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:10px; padding:11px 26px;
+    box-shadow:0 4px 14px rgba(37,99,235,.4); transition:transform .15s,box-shadow .15s; }
+  .btn-trial:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(37,99,235,.45); }
+  .cta-note { font-size:12.5px; color:#8fa3c0; }
+
+  /* ===== 正文 ===== */
+  main { max-width:960px; margin:0 auto; padding:26px 22px 10px; position:relative; }
+  .prose { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:34px 40px 30px;
+    box-shadow:var(--sh); overflow:hidden; }
+  .prose h2 { font-size:19px; font-weight:700; margin:34px 0 14px; padding-left:12px; border-left:4px solid var(--hue); letter-spacing:.01em; }
+  .prose h2:first-child { margin-top:0; }
+  .prose h3 { font-size:15.5px; font-weight:650; margin:24px 0 10px; }
+  .prose p { margin:10px 0; font-size:14px; line-height:1.85; color:#1e293b; }
+  .prose strong { color:var(--txt); }
+  .prose ul { margin:10px 0 10px 20px; }
+  .prose li { font-size:14px; line-height:1.8; color:#1e293b; margin:4px 0; }
+  .tw { overflow-x:auto; margin:14px 0; border-radius:10px; border:1px solid var(--line); }
+  .prose table { width:100%; border-collapse:collapse; font-size:13px; background:#fff; }
+  .prose th { background:var(--accent-soft); color:#1e3a8a; font-weight:650; text-align:left; white-space:nowrap; }
+  .prose th, .prose td { border:none; border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:9px 12px; line-height:1.6; vertical-align:top; }
+  .prose th:last-child, .prose td:last-child { border-right:none; }
+  .prose tr:last-child td { border-bottom:none; }
+  .prose tr:nth-child(even) td { background:#f8fafc; }
+  .prose pre { background:#0f172a; color:#c9dcf5; padding:16px 18px; border-radius:10px; overflow:auto;
+    font-size:12px; line-height:1.6; margin:14px 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .prose pre code { background:none; padding:0; }
+  .prose hr { border:none; border-top:1px dashed var(--line-2); margin:28px 0 6px; }
+  .prose .shot { margin:16px 0 22px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    box-shadow:var(--sh); cursor:zoom-in; transition:box-shadow .15s,transform .15s; }
+  .prose .shot:hover { box-shadow:0 4px 10px rgba(15,23,42,.08),0 14px 34px rgba(15,23,42,.12); }
+  .prose .shot img { display:block; width:100%; height:auto; }
+  .prose > p:last-child em, .prose em { color:var(--muted); }
+
+  /* ===== 上一篇/下一篇 ===== */
+  .pn { display:flex; gap:12px; margin-top:16px; }
+  .pn-card { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--txt);
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:13px 16px;
+    box-shadow:var(--sh); transition:transform .15s,border-color .15s,box-shadow .15s; }
+  .pn-card:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 8px 22px rgba(15,23,42,.1); }
+  .pn-card small { font-size:11px; color:var(--faint); }
+  .pn-card b { font-size:13.5px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pn-card.next { text-align:right; }
+  .pn-card.ghost { visibility:hidden; }
+
+  /* ===== CTA band ===== */
+  .cta-band { margin:18px 0 20px; background:linear-gradient(135deg,#0b1220,#14243f); color:#fff; border-radius:var(--r);
+    padding:28px 30px; text-align:center; position:relative; overflow:hidden; }
+  .cta-band::before { content:""; position:absolute; right:-80px; top:-110px; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--hue) 30%,transparent),transparent 65%); pointer-events:none; }
+  .cta-band h3 { font-size:17px; font-weight:700; position:relative; }
+  .cta-band p { margin-top:6px; font-size:13px; color:#9fb2cd; position:relative; }
+  .cta-actions { margin-top:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  footer { text-align:center; font-size:12px; color:var(--faint); padding:8px 20px 78px; }
+  footer a { color:var(--muted); }
+  footer b { color:var(--muted); font-weight:600; }
+
+  /* ===== 灯箱 ===== */
+  .lb { position:fixed; inset:0; z-index:400; background:rgba(8,12,22,.92); display:none; align-items:center; justify-content:center; padding:24px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:100%; max-height:88vh; border-radius:8px; box-shadow:0 24px 80px rgba(0,0,0,.6); }
+  .lb-x { position:absolute; right:18px; top:14px; appearance:none; border:none; background:none; color:#cbd5e1; font-size:26px; cursor:pointer; width:40px; height:40px; border-radius:10px; }
+  .lb-x:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .lb-nav { position:absolute; top:50%; transform:translateY(-50%); appearance:none; border:none; cursor:pointer;
+    width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.12); color:#e2e8f0; font-size:18px; transition:background .15s; }
+  .lb-nav:hover { background:rgba(255,255,255,.24); }
+  .lb-prev { left:16px; } .lb-next { right:16px; }
+  .lb-cap { position:absolute; left:0; right:0; bottom:16px; text-align:center; color:#94a3b8; font-size:12.5px; }
+
+  /* ===== 申请试用弹窗 ===== */
+  .fab { position:fixed; right:22px; bottom:22px; z-index:200; appearance:none; border:none; cursor:pointer;
+    font:inherit; font-size:13.5px; font-weight:650; color:#fff; background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    border-radius:999px; padding:12px 22px; box-shadow:0 6px 20px rgba(37,99,235,.45);
+    display:flex; align-items:center; gap:8px; transition:transform .15s,box-shadow .15s; }
+  .fab:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(37,99,235,.5); }
+  .modal { position:fixed; inset:0; z-index:300; background:rgba(15,23,42,.55); backdrop-filter:blur(3px);
+    display:none; align-items:flex-start; justify-content:center; padding:6vh 16px 16px; overflow:auto; }
+  .modal.open { display:flex; }
+  .modal-card { background:#fff; border-radius:16px; max-width:560px; width:100%; padding:26px 26px 22px;
+    box-shadow:0 24px 64px rgba(15,23,42,.35); position:relative; animation:pop .18s ease-out; }
+  @keyframes pop { from { transform:translateY(10px) scale(.98); opacity:0; } to { transform:none; opacity:1; } }
+  .modal-card h4 { font-size:17px; font-weight:700; display:flex; align-items:center; gap:9px; }
+  .modal-card h4 .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .modal-card .lead { margin-top:10px; font-size:14px; }
+  .modal-card .lead b { color:var(--accent); font-size:15px; }
+  .modal-card .sub { margin-top:4px; font-size:12px; color:var(--muted); }
+  .tpl { margin-top:14px; background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px 14px;
+    font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; color:#334155; white-space:pre-wrap; word-break:break-word; max-height:300px; overflow:auto; }
+  .modal-actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .btn-copy { appearance:none; border:none; cursor:pointer; font:inherit; font-size:13px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:9px; padding:9px 18px; transition:filter .15s; }
+  .btn-copy:hover { filter:brightness(1.08); }
+  .btn-copy.ok { background:linear-gradient(135deg,#16a34a,#15803d); }
+  .btn-mail { appearance:none; cursor:pointer; font:inherit; font-size:13px; font-weight:600; color:var(--accent);
+    background:#fff; border:1px solid #93c5fd; border-radius:9px; padding:9px 18px; text-decoration:none; transition:background .15s; }
+  .btn-mail:hover { background:var(--accent-soft); }
+  .modal-close { position:absolute; right:14px; top:14px; appearance:none; border:none; background:none; cursor:pointer;
+    font-size:18px; color:var(--faint); width:30px; height:30px; border-radius:8px; }
+  .modal-close:hover { background:#f1f5f9; color:var(--txt); }
+
+  @media(max-width:720px) {
+    .topbar { padding:0 14px; } .brand small { display:none; }
+    .hero { padding:26px 16px 28px; } .h-title { gap:12px; } .h-ico { width:46px; height:46px; border-radius:12px; } .h-ico svg { width:22px; height:22px; }
+    .hero h1 { font-size:20px; }
+    main { padding:18px 12px 6px; } .prose { padding:22px 16px 20px; }
+    .prose th, .prose td { padding:7px 9px; }
+    .pn { flex-direction:column; }
+    .cta-band { padding:22px 16px; }
+    .fab { right:14px; bottom:14px; }
+    .modal-card { padding:20px 16px 16px; }
+    .lb-nav { width:36px; height:36px; } .lb-prev { left:8px; } .lb-next { right:8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/fde/">
+    <div class="mark">F</div>
+    <div><b>FDE 项目集合</b><small>AI 增强版 · 产品介绍</small></div>
+  </a>
+  <div class="topbar-meta">
+    <button class="tb-trial" onclick="openTrial()">📝 申请试用</button>
+    <a class="back" href="/fde/">← 返回导航</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="h-title">
+      <div class="h-ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div>
+        <h1>智能招聘中台 · AI 版</h1>
+        <p class="tagline">从职位发布到入职转正的全流程招聘管理 + <b>内置 AI 助手</b>——候选人、面试排期、Offer 审批、试用期考核、渠道效能全流程数字化，问 AI 就知道「招聘进展怎么样」。</p>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">AI 增强版</span>
+      <span class="chip">演示 <b>fde-hr-ai.chcc.blog</b></span>
+      <span class="chip ai">🤖 AI 增强</span>
+      <span class="chip">统一账号 <b>demo</b></span>
+      <span class="chip">会话 12 小时</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-demo" href="https://fde-hr-ai.chcc.blog/" target="_blank" rel="noopener">▶ 在线演示</a>
+      <button class="btn-trial" onclick="openTrial()">📝 申请试用</button>
+      <span class="cta-note">演示数据为模拟数据 · 完整版功能与报价请申请试用</span>
+    </div>
+  </div>
+</section>
+
+<main>
+<article class="prose">
+<h2>一、项目简介</h2>
+<p><strong>智能招聘中台 · AI 版</strong> = 智能招聘中台的完整业务能力 + 内置 AI 平台：</p>
+<ul>
+<li><strong>业务主线</strong>：职位 → 候选人 → 面试排期（冲突拦截）→ Offer/背调审批 → 入职计划 → 试用期 OKR 考核 → 人才库运营；</li>
+<li><strong>AI 能力</strong>：5 个内置助手（旗舰「🌐 招聘业务通」）+ 24 个业务查询工具 + 7 篇招聘制度知识库 + 定时日报，全部内置、开箱即用。</li>
+</ul>
+<h3>核心价值</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>招聘工作的常见困扰</th>
+<th>本系统的解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>候选人进度散落各处</td>
+<td>全流程状态跟踪（new→screened→interviewing→offer→hired），来源/轮次一目了然</td>
+</tr>
+<tr>
+<td>面试排期撞车</td>
+<td>面试官排期冲突自动拦截</td>
+</tr>
+<tr>
+<td>超带宽 Offer 失控</td>
+<td>Offer 审批链 + AI 盘点：「现在有几个待审批的超带宽 Offer？金额分别多少？」一问便知</td>
+</tr>
+<tr>
+<td>试用期评估拍脑袋</td>
+<td>OKR 加权评分 + 红灯周报，转正/延长/终止有据可依</td>
+</tr>
+<tr>
+<td>渠道花钱不知值不值</td>
+<td>渠道归因（单入职成本/质量分/减投建议），AI 也能直接回答</td>
+</tr>
+<tr>
+<td>招聘制度没人记得全</td>
+<td>招聘 SOP、面试评估标准、薪酬定级政策等 7 篇知识库，AI 引用条款作答</td>
+</tr>
+</tbody>
+</table></div>
+<h2>二、界面预览</h2>
+<p><strong>概览</strong>——在招职位、候选人、待出结果面试、在途 Offer、入职计划、渠道花费、试用期红灯、平均招聘周期等核心指标：</p>
+<p><figure class="shot"><img src="img/01-dash.webp" alt="概览" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>试用期</strong>——OKR 加权评分（权重 × 达成度 + 周报进度 + 红灯机制），如「陈立加权 82.5 分」，≥80 转正 / 60-79 延长 / &lt;60 终止联动：</p>
+<p><figure class="shot"><img src="img/02-probation.webp" alt="试用期" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>效能分析</strong>——招聘漏斗逐阶段转化率与停留天数（hired 阶段停留 39.5 天 &gt; 14 天自动标红「推进过慢」）；渠道归因给出单入职成本与「建议减投/复盘」：</p>
+<p><figure class="shot"><img src="img/03-analysis.webp" alt="效能分析" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>AI 对话</strong>——问「现在有几个待审批的超带宽 Offer？金额分别是多少？」，AI 自动调用 Offer/统计工具、引用知识库 4 段，表格列出 2 个超带宽 Offer（刘思远 58K 超 3K、邓璐 45K 超 10K），并按《薪酬定级与 Offer 政策》提示「必须先审批、后发放，严禁先口头承诺薪资」，指出两单均未指定审批人、建议尽快推进：</p>
+<p><figure class="shot"><img src="img/04-ai-chat.webp" alt="AI 对话" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>知识库</strong>——内置 7 篇招聘制度文档（招聘流程与 SOP、面试评估标准与话术、薪酬定级与 Offer 政策、招聘渠道与简历筛选、候选人沟通话术库、入职引导与试用期管理、招聘数据指标与复盘制度）：</p>
+<p><figure class="shot"><img src="img/05-ai-kb.webp" alt="知识库" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<h2>三、功能模块</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>招聘执行</strong></td>
+<td>职位、候选人、面试、Offer</td>
+</tr>
+<tr>
+<td><strong>协调与审批</strong></td>
+<td>面试官&amp;排期（冲突拦截）、背调/审批</td>
+</tr>
+<tr>
+<td><strong>入职与试用</strong></td>
+<td>入职计划、试用期 OKR 考核</td>
+</tr>
+<tr>
+<td><strong>人才运营</strong></td>
+<td>候选人触达、人才库、渠道费用、效能分析</td>
+</tr>
+<tr>
+<td><strong>AI 平台（内置）</strong></td>
+<td>AI 对话、助手管理、接口工具、知识库、定时任务、AI 设置</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四、AI 能力</h2>
+<ul>
+<li><strong>AI 对话</strong>：内置 5 个 AI 助手（对标招聘业务五类角色），24 个业务查询工具覆盖职位/候选人/面试/Offer/入职/试用期/渠道全维度，工具均有中文描述映射、AI 理解更准；</li>
+<li><strong>知识库问答</strong>：7 篇招聘制度文档内置，Offer 政策、面试标准等问题引用条款作答；</li>
+<li><strong>定时日报</strong>：每日自动生成招聘日报，运行记录可查、可立即运行。</li>
+</ul>
+<hr />
+<p><em>本系统业务数据为演示数据，AI 助手回复基于真实业务数据实时生成，可直接体验。</em></p>
+</article>
+
+<nav class="pn">
+  <a class="pn-card prev" href="/fde/shop-ai/"><small>← 上一篇</small><b>电商运营中台 · AI 版</b></a>
+  <a class="pn-card next" href="/fde/palantir-ai/"><small>下一篇 →</small><b>餐饮本体平台 · AI 版</b></a>
+</nav>
+
+<section class="cta-band">
+  <h3>这套系统适合您的业务？</h3>
+  <p>在线演示可直接体验全部功能，申请试用可获取完整版功能清单与报价。</p>
+  <div class="cta-actions">
+    <a class="btn-demo" href="https://fde-hr-ai.chcc.blog/" target="_blank" rel="noopener">▶ 立即在线演示</a>
+    <button class="btn-trial" onclick="openTrial()">📝 申请试用</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  FDE 演示环境 · 统一演示账号 <b>demo</b> · <a href="/fde/">FDE 项目集合</a> · <a href="https://chcc.blog/">chcc.blog</a>
+</footer>
+
+<button class="fab" onclick="openTrial()">📝 申请试用</button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="截图预览">
+  <button class="lb-x" onclick="lbClose()" aria-label="关闭">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbStep(-1,event)" aria-label="上一张">←</button>
+  <img id="lbimg" alt="">
+  <button class="lb-nav lb-next" onclick="lbStep(1,event)" aria-label="下一张">→</button>
+  <div class="lb-cap" id="lbcap"></div>
+</div>
+
+<div class="modal" id="trial" role="dialog" aria-modal="true" aria-labelledby="trial-title">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeTrial()" aria-label="关闭">✕</button>
+    <h4 id="trial-title"><span class="dot"></span>申请试用 · 智能招聘中台 · AI 版</h4>
+    <p class="lead">请发邮件到 <b>39189996@qq.com</b></p>
+    <p class="sub">复制下方邮件模板，填好公司与联系方式发送即可，我们会在 1 个工作日内回复。</p>
+    <div class="tpl" id="tpl"></div>
+    <div class="modal-actions">
+      <button class="btn-copy" id="btnCopy" onclick="copyTpl()">📋 一键复制邮件模板</button>
+      <a class="btn-mail" id="btnMail" href="mailto:39189996@qq.com">✉️ 直接写邮件</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TITLE = '智能招聘中台 · AI 版';
+const SUBJECT = "FDE 行业中台 · 申请试用：" + TITLE;
+const TPL = '收件：39189996@qq.com\n主题：FDE 行业中台 · 申请试用\n\n您好！\n\n我在 chcc.blog「FDE 项目集合」看到了行业数字化中台在线演示，希望申请试用，并了解完整版功能与报价。\n\n【关注的系统】（保留关注的，删掉其余即可）\n□ 外贸业务中台      □ 电商运营中台      □ 物流货代中台\n□ 快消分销中台      □ 业财一体中台      □ 全模块 ERP\n□ 智能产线中台      □ 半导体封测中台    □ 服装行业中台\n□ 建筑工程中台      □ 律所业务中台      □ 智能律所 Pro\n□ 智能教务中台      □ 智能招聘中台      □ 餐饮连锁中台\n□ 餐饮 Palantir 版  □ AI 增强版（外贸/律所/电商/招聘/餐饮）\n\n【我的信息】\n公司 / 团队：\n姓名 / 职务：\n电话 / 微信：\n期望试用范围与人数：\n\n谢谢！';
+
+document.getElementById("tpl").textContent = TPL;
+document.getElementById("btnMail").href =
+  "mailto:39189996@qq.com?subject=" + encodeURIComponent(SUBJECT) +
+  "&body=" + encodeURIComponent(TPL);
+
+const trial = document.getElementById("trial");
+function openTrial() { trial.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeTrial() { trial.classList.remove("open"); document.body.style.overflow = ""; }
+trial.addEventListener("click", e => { if (e.target === trial) closeTrial(); });
+
+async function copyTpl() {
+  const btn = document.getElementById("btnCopy");
+  let ok = false;
+  try { await navigator.clipboard.writeText(TPL); ok = true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = TPL; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+  }
+  if (ok) {
+    btn.textContent = "✓ 已复制，去邮箱粘贴发送"; btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "📋 一键复制邮件模板"; btn.classList.remove("ok"); }, 2500);
+  }
+}
+
+/* ===== 灯箱 ===== */
+const shots = [...document.querySelectorAll(".shot img")];
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbcap = document.getElementById("lbcap");
+let cur = 0;
+function lbShow(i) {
+  cur = (i + shots.length) % shots.length;
+  const s = shots[cur];
+  lbimg.src = s.currentSrc || s.src;
+  lbcap.textContent = (s.alt || "") + " · " + (cur + 1) + "/" + shots.length;
+  lb.classList.add("open"); document.body.style.overflow = "hidden";
+}
+function lbClose() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+function lbStep(d, e) { e && e.stopPropagation(); lbShow(cur + d); }
+shots.forEach((img, i) => img.addEventListener("click", () => lbShow(i)));
+lb.addEventListener("click", e => { if (e.target === lb || e.target === lbimg) lbClose(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { lbClose(); closeTrial(); }
+  if (lb.classList.contains("open")) {
+    if (e.key === "ArrowLeft") lbShow(cur - 1);
+    if (e.key === "ArrowRight") lbShow(cur + 1);
+  }
+});
+</script>
+</body>
+</html>

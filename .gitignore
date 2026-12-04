@@ -1,1 +1,3 @@
 .wrangler/
+.playwright-mcp/
+tools/fde_src/*/img/

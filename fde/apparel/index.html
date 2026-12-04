@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服装行业中台 · FDE 行业数字化中台</title>
+<meta name="description" content="服装企业的设计-生产-渠道一体化经营平台——款式 SKU、裁剪分床、吊挂产线、质检返修、外贸大货、电商销售全流程数字化，内置「服装运营管家」AI 助手。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="服装行业中台 · FDE 行业数字化中台">
+<meta property="og:description" content="服装企业的设计-生产-渠道一体化经营平台——款式 SKU、裁剪分床、吊挂产线、质检返修、外贸大货、电商销售全流程数字化，内置「服装运营管家」AI 助手。">
+<meta property="og:url" content="https://chcc.blog/fde/apparel/">
+<meta property="og:image" content="https://chcc.blog/fde/apparel/img/01-dash.webp">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='PingFang SC,sans-serif' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg:#f1f5f9; --card:#fff; --line:#e2e8f0; --line-2:#cbd5e1;
+    --txt:#0f172a; --muted:#64748b; --faint:#94a3b8;
+    --accent:#1d4ed8; --accent-soft:#eff6ff; --hue:#0d9488;
+    --r:12px; --r-sm:8px; --sh:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; }
+
+  /* ===== 顶栏 ===== */
+  .topbar { position:sticky; top:0; z-index:100; height:56px; background:rgba(255,255,255,.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; padding:0 26px; }
+  .brand { display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--txt); }
+  .brand .mark { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#2563eb,#1e3a8a); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; box-shadow:0 2px 8px rgba(29,78,216,.3); }
+  .brand b { display:block; font-size:14.5px; line-height:1.25; }
+  .brand small { display:block; font-size:11px; color:var(--muted); }
+  .topbar-meta { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  a.back { font-size:12.5px; color:var(--muted); text-decoration:none; border:1px solid var(--line-2); border-radius:var(--r-sm);
+    padding:5px 12px; transition:all .15s; white-space:nowrap; }
+  a.back:hover { color:var(--accent); border-color:#93c5fd; background:var(--accent-soft); }
+  .tb-trial { appearance:none; border:none; cursor:pointer; font:inherit; font-size:12.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:var(--r-sm); padding:6px 14px; transition:filter .15s; white-space:nowrap; }
+  .tb-trial:hover { filter:brightness(1.08); }
+
+  /* ===== Hero ===== */
+  .hero { background:linear-gradient(160deg,#0b1220,#101a30); color:#fff; padding:34px 26px 36px; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--hue) 34%,transparent),transparent 65%); pointer-events:none; }
+  .hero::after { content:""; position:absolute; left:-90px; bottom:-180px; width:360px; height:360px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--hue) 18%,transparent),transparent 65%); pointer-events:none; }
+  .hero-in { max-width:940px; margin:0 auto; position:relative; }
+  .h-title { display:flex; gap:18px; align-items:flex-start; }
+  .h-ico { width:58px; height:58px; border-radius:14px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; background:color-mix(in srgb,var(--hue) 26%,rgba(255,255,255,.06));
+    border:1px solid color-mix(in srgb,var(--hue) 55%,rgba(255,255,255,.2)); box-shadow:0 6px 20px color-mix(in srgb,var(--hue) 40%,transparent); }
+  .h-ico svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .hero h1 { font-size:24px; font-weight:700; letter-spacing:.01em; line-height:1.3; }
+  .hero .tagline { margin-top:7px; font-size:13.5px; color:#a8b7cf; line-height:1.7; }
+  .hero .tagline b { color:#dbe6f5; font-weight:650; }
+  .hero-chips { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .chip { font-size:12px; color:#c3d0e4; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+    border-radius:999px; padding:5px 13px; white-space:nowrap; }
+  .chip b { color:#fff; font-weight:650; }
+  .chip.ai { color:#fcd34d; border-color:rgba(252,211,77,.35); }
+  .hero-cta { display:flex; align-items:center; gap:12px; margin-top:22px; flex-wrap:wrap; }
+  .btn-demo { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#16a34a,#15803d); border-radius:10px; padding:11px 26px;
+    box-shadow:0 4px 14px rgba(22,163,74,.38); transition:transform .15s,box-shadow .15s; }
+  .btn-demo:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(22,163,74,.42); }
+  .btn-trial { appearance:none; border:none; cursor:pointer; font:inherit; font-size:14.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:10px; padding:11px 26px;
+    box-shadow:0 4px 14px rgba(37,99,235,.4); transition:transform .15s,box-shadow .15s; }
+  .btn-trial:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(37,99,235,.45); }
+  .cta-note { font-size:12.5px; color:#8fa3c0; }
+
+  /* ===== 正文 ===== */
+  main { max-width:960px; margin:0 auto; padding:26px 22px 10px; position:relative; }
+  .prose { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:34px 40px 30px;
+    box-shadow:var(--sh); overflow:hidden; }
+  .prose h2 { font-size:19px; font-weight:700; margin:34px 0 14px; padding-left:12px; border-left:4px solid var(--hue); letter-spacing:.01em; }
+  .prose h2:first-child { margin-top:0; }
+  .prose h3 { font-size:15.5px; font-weight:650; margin:24px 0 10px; }
+  .prose p { margin:10px 0; font-size:14px; line-height:1.85; color:#1e293b; }
+  .prose strong { color:var(--txt); }
+  .prose ul { margin:10px 0 10px 20px; }
+  .prose li { font-size:14px; line-height:1.8; color:#1e293b; margin:4px 0; }
+  .tw { overflow-x:auto; margin:14px 0; border-radius:10px; border:1px solid var(--line); }
+  .prose table { width:100%; border-collapse:collapse; font-size:13px; background:#fff; }
+  .prose th { background:var(--accent-soft); color:#1e3a8a; font-weight:650; text-align:left; white-space:nowrap; }
+  .prose th, .prose td { border:none; border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:9px 12px; line-height:1.6; vertical-align:top; }
+  .prose th:last-child, .prose td:last-child { border-right:none; }
+  .prose tr:last-child td { border-bottom:none; }
+  .prose tr:nth-child(even) td { background:#f8fafc; }
+  .prose pre { background:#0f172a; color:#c9dcf5; padding:16px 18px; border-radius:10px; overflow:auto;
+    font-size:12px; line-height:1.6; margin:14px 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .prose pre code { background:none; padding:0; }
+  .prose hr { border:none; border-top:1px dashed var(--line-2); margin:28px 0 6px; }
+  .prose .shot { margin:16px 0 22px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    box-shadow:var(--sh); cursor:zoom-in; transition:box-shadow .15s,transform .15s; }
+  .prose .shot:hover { box-shadow:0 4px 10px rgba(15,23,42,.08),0 14px 34px rgba(15,23,42,.12); }
+  .prose .shot img { display:block; width:100%; height:auto; }
+  .prose > p:last-child em, .prose em { color:var(--muted); }
+
+  /* ===== 上一篇/下一篇 ===== */
+  .pn { display:flex; gap:12px; margin-top:16px; }
+  .pn-card { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--txt);
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:13px 16px;
+    box-shadow:var(--sh); transition:transform .15s,border-color .15s,box-shadow .15s; }
+  .pn-card:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 8px 22px rgba(15,23,42,.1); }
+  .pn-card small { font-size:11px; color:var(--faint); }
+  .pn-card b { font-size:13.5px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pn-card.next { text-align:right; }
+  .pn-card.ghost { visibility:hidden; }
+
+  /* ===== CTA band ===== */
+  .cta-band { margin:18px 0 20px; background:linear-gradient(135deg,#0b1220,#14243f); color:#fff; border-radius:var(--r);
+    padding:28px 30px; text-align:center; position:relative; overflow:hidden; }
+  .cta-band::before { content:""; position:absolute; right:-80px; top:-110px; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--hue) 30%,transparent),transparent 65%); pointer-events:none; }
+  .cta-band h3 { font-size:17px; font-weight:700; position:relative; }
+  .cta-band p { margin-top:6px; font-size:13px; color:#9fb2cd; position:relative; }
+  .cta-actions { margin-top:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  footer { text-align:center; font-size:12px; color:var(--faint); padding:8px 20px 78px; }
+  footer a { color:var(--muted); }
+  footer b { color:var(--muted); font-weight:600; }
+
+  /* ===== 灯箱 ===== */
+  .lb { position:fixed; inset:0; z-index:400; background:rgba(8,12,22,.92); display:none; align-items:center; justify-content:center; padding:24px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:100%; max-height:88vh; border-radius:8px; box-shadow:0 24px 80px rgba(0,0,0,.6); }
+  .lb-x { position:absolute; right:18px; top:14px; appearance:none; border:none; background:none; color:#cbd5e1; font-size:26px; cursor:pointer; width:40px; height:40px; border-radius:10px; }
+  .lb-x:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .lb-nav { position:absolute; top:50%; transform:translateY(-50%); appearance:none; border:none; cursor:pointer;
+    width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.12); color:#e2e8f0; font-size:18px; transition:background .15s; }
+  .lb-nav:hover { background:rgba(255,255,255,.24); }
+  .lb-prev { left:16px; } .lb-next { right:16px; }
+  .lb-cap { position:absolute; left:0; right:0; bottom:16px; text-align:center; color:#94a3b8; font-size:12.5px; }
+
+  /* ===== 申请试用弹窗 ===== */
+  .fab { position:fixed; right:22px; bottom:22px; z-index:200; appearance:none; border:none; cursor:pointer;
+    font:inherit; font-size:13.5px; font-weight:650; color:#fff; background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    border-radius:999px; padding:12px 22px; box-shadow:0 6px 20px rgba(37,99,235,.45);
+    display:flex; align-items:center; gap:8px; transition:transform .15s,box-shadow .15s; }
+  .fab:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(37,99,235,.5); }
+  .modal { position:fixed; inset:0; z-index:300; background:rgba(15,23,42,.55); backdrop-filter:blur(3px);
+    display:none; align-items:flex-start; justify-content:center; padding:6vh 16px 16px; overflow:auto; }
+  .modal.open { display:flex; }
+  .modal-card { background:#fff; border-radius:16px; max-width:560px; width:100%; padding:26px 26px 22px;
+    box-shadow:0 24px 64px rgba(15,23,42,.35); position:relative; animation:pop .18s ease-out; }
+  @keyframes pop { from { transform:translateY(10px) scale(.98); opacity:0; } to { transform:none; opacity:1; } }
+  .modal-card h4 { font-size:17px; font-weight:700; display:flex; align-items:center; gap:9px; }
+  .modal-card h4 .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .modal-card .lead { margin-top:10px; font-size:14px; }
+  .modal-card .lead b { color:var(--accent); font-size:15px; }
+  .modal-card .sub { margin-top:4px; font-size:12px; color:var(--muted); }
+  .tpl { margin-top:14px; background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px 14px;
+    font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; color:#334155; white-space:pre-wrap; word-break:break-word; max-height:300px; overflow:auto; }
+  .modal-actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .btn-copy { appearance:none; border:none; cursor:pointer; font:inherit; font-size:13px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:9px; padding:9px 18px; transition:filter .15s; }
+  .btn-copy:hover { filter:brightness(1.08); }
+  .btn-copy.ok { background:linear-gradient(135deg,#16a34a,#15803d); }
+  .btn-mail { appearance:none; cursor:pointer; font:inherit; font-size:13px; font-weight:600; color:var(--accent);
+    background:#fff; border:1px solid #93c5fd; border-radius:9px; padding:9px 18px; text-decoration:none; transition:background .15s; }
+  .btn-mail:hover { background:var(--accent-soft); }
+  .modal-close { position:absolute; right:14px; top:14px; appearance:none; border:none; background:none; cursor:pointer;
+    font-size:18px; color:var(--faint); width:30px; height:30px; border-radius:8px; }
+  .modal-close:hover { background:#f1f5f9; color:var(--txt); }
+
+  @media(max-width:720px) {
+    .topbar { padding:0 14px; } .brand small { display:none; }
+    .hero { padding:26px 16px 28px; } .h-title { gap:12px; } .h-ico { width:46px; height:46px; border-radius:12px; } .h-ico svg { width:22px; height:22px; }
+    .hero h1 { font-size:20px; }
+    main { padding:18px 12px 6px; } .prose { padding:22px 16px 20px; }
+    .prose th, .prose td { padding:7px 9px; }
+    .pn { flex-direction:column; }
+    .cta-band { padding:22px 16px; }
+    .fab { right:14px; bottom:14px; }
+    .modal-card { padding:20px 16px 16px; }
+    .lb-nav { width:36px; height:36px; } .lb-prev { left:8px; } .lb-next { right:8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/fde/">
+    <div class="mark">F</div>
+    <div><b>FDE 项目集合</b><small>制造 · 工程 · 行业纵深 · 产品介绍</small></div>
+  </a>
+  <div class="topbar-meta">
+    <button class="tb-trial" onclick="openTrial()">📝 申请试用</button>
+    <a class="back" href="/fde/">← 返回导航</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="h-title">
+      <div class="h-ico"><svg viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+      <div>
+        <h1>服装行业中台</h1>
+        <p class="tagline">服装企业的设计-生产-渠道一体化经营平台——款式 SKU、裁剪分床、吊挂产线、质检返修、外贸大货、电商销售全流程数字化，内置「服装运营管家」AI 助手。</p>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">制造 · 工程 · 行业纵深</span>
+      <span class="chip">演示 <b>fde-apparel.chcc.blog</b></span>
+      
+      <span class="chip">统一账号 <b>demo</b></span>
+      <span class="chip">会话 12 小时</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-demo" href="https://fde-apparel.chcc.blog/" target="_blank" rel="noopener">▶ 在线演示</a>
+      <button class="btn-trial" onclick="openTrial()">📝 申请试用</button>
+      <span class="cta-note">演示数据为模拟数据 · 完整版功能与报价请申请试用</span>
+    </div>
+  </div>
+</section>
+
+<main>
+<article class="prose">
+<h2>一、项目简介</h2>
+<p><strong>服装行业中台</strong>面向服装品牌/服装厂，打通「款式 → 大货 → 渠道」的核心经营链路：</p>
+<pre><code>款式矩阵（三件套审核） → 面料缸号 → 裁剪分床 → 吊挂产线 → 质检返修 → 外贸大货 / 电商销售 → 渠道占用 → 审批与消息
+</code></pre>
+<h3>解决的痛点</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>服装企业的常见困扰</th>
+<th>本系统的解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>款式资料散落，投产凭拍脑袋</td>
+<td>款式矩阵三件套审核（设计稿/工艺单/样衣确认），不齐套禁止投产</td>
+</tr>
+<tr>
+<td>面料缸差色差引发客诉</td>
+<td>缸号库存管理：跨缸领料自动拦截（422），缸差评审流程兜底</td>
+</tr>
+<tr>
+<td>生产线瓶颈说不清</td>
+<td>吊挂看板：各工站实际 vs 标准工时自动对比，瓶颈工站自动排序（锁钉 +42% 红色居首）</td>
+</tr>
+<tr>
+<td>返修吃掉利润没人算账</td>
+<td>质检记录自动算次品率（超阈值强制全检+两级审批），返修单工时按工站归集，返修占比一目了然</td>
+</tr>
+<tr>
+<td>外贸报价拍脑袋亏钱</td>
+<td>五层报价（面料+辅料+工费+管理+利润），低于成本自动拦截、溢短装规则管控、三证齐套才放行</td>
+</tr>
+<tr>
+<td>电商外贸渠道库存打架</td>
+<td>渠道占用管理：可用库存 = 总库存 − 渠道锁定，超占用 422</td>
+</tr>
+<tr>
+<td>审批消息满天飞没人跟</td>
+<td>消息中心 + 邮箱留痕 + 审批池：出站消息有发送轨迹（queued→sent/failed），审批状态实时可查</td>
+</tr>
+</tbody>
+</table></div>
+<h2>二、界面预览</h2>
+<p><strong>总览</strong>——款式/SKU/可用库存/渠道锁定/未闭合返修/外贸电商订单等核心指标，瓶颈预警直接点名（锁钉实际 3.55 min/件 vs 标准 2.5，超 42%，返修占工时 36.3%）：</p>
+<p><figure class="shot"><img src="img/01-dash.webp" alt="总览" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>款式矩阵</strong>——款式三件套（设计稿/工艺单/样衣确认）逐项核对，样衣未确认红标禁投产；面料缸号台账支撑跨缸领料拦截：</p>
+<p><figure class="shot"><img src="img/02-styles.webp" alt="款式矩阵" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>吊挂看板</strong>——一号吊挂线工站链：标准 vs 实际工时逐站对比，瓶颈工站（锁钉 +42%）自动排首位；新员工红色标注——瓶颈根因（新人无带教）一望便知：</p>
+<p><figure class="shot"><img src="img/03-hanger.webp" alt="吊挂看板" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>质检返修</strong>——质检记录自动算次品率（4.2% 超阈值触发全检+两级审批），返修单按批次/工序/工时归集，未闭合禁入库存：</p>
+<p><figure class="shot"><img src="img/04-qc.webp" alt="质检返修" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>外贸大货</strong>——五层报价结构（面料+辅料+工费+管理+利润）逐单透明，亏损报价自动进特价审批（-2 红标 special_pending）；报价转订单、出站放行三证齐套校验：</p>
+<p><figure class="shot"><img src="img/05-trade.webp" alt="外贸大货" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>AI 对话</strong>——内置 AI 助手「👔 服装运营管家」：制度类问题直接引用知识库作答（缸差超容的评审流程、邮件重发限制的 24h/3 封守卫），每条答案标注来源文档：</p>
+<p><figure class="shot"><img src="img/06-ai-chat.webp" alt="AI 对话" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<p><strong>知识库</strong>——内置 8 篇行业制度文档（尺码表与版型、缸差规则、吊挂工艺与工时标准、外贸单证与溢短装、电商退货政策、审批权限矩阵、消息通道说明、数据口径）：</p>
+<p><figure class="shot"><img src="img/07-ai-kb.webp" alt="知识库" width="1280" height="720" loading="lazy" decoding="async"></figure></p>
+<h2>三、业务功能</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>功能模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>总览</strong></td>
+<td>经营总览（瓶颈预警/渠道锁定/返修占用）</td>
+</tr>
+<tr>
+<td><strong>设计与生产</strong></td>
+<td>款式矩阵（三件套审核）、裁剪分床、吊挂看板（工时瓶颈）、质检返修</td>
+</tr>
+<tr>
+<td><strong>订单与渠道</strong></td>
+<td>外贸大货（五层报价/溢短装/放行）、电商销售、渠道占用</td>
+</tr>
+<tr>
+<td><strong>协同与消息</strong></td>
+<td>消息中心、飞书模拟台、邮箱收件箱（留痕）、审批池</td>
+</tr>
+<tr>
+<td><strong>AI 平台（内置）</strong></td>
+<td>AI 对话、助手管理、接口工具、知识库、定时任务、AI 设置</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四、AI 能力</h2>
+<ul>
+<li><strong>AI 对话</strong>：内置 4 个 AI 助手（如「👔 服装运营管家」），33 个业务查询工具；制度问题引用知识库作答并标注来源，数据问题现场调用工具算账（如跟单余量 200−150=50）；</li>
+<li><strong>知识库问答</strong>：内置 8 篇行业制度文档，缸差、退货、审批权限等问题有据可依；</li>
+<li><strong>定时报告</strong>：每日自动生成经营日报（计数口径），另有审批播报任务自动汇总待审事项（只产文案、不代审批）。</li>
+</ul>
+<hr />
+<p><em>本系统业务数据为演示数据，AI 助手回复基于真实业务数据实时生成，可直接体验。</em></p>
+</article>
+
+<nav class="pn">
+  <a class="pn-card prev" href="/fde/semi/"><small>← 上一篇</small><b>封测厂运营中台</b></a>
+  <a class="pn-card next" href="/fde/pm/"><small>下一篇 →</small><b>建筑工程中台</b></a>
+</nav>
+
+<section class="cta-band">
+  <h3>这套系统适合您的业务？</h3>
+  <p>在线演示可直接体验全部功能，申请试用可获取完整版功能清单与报价。</p>
+  <div class="cta-actions">
+    <a class="btn-demo" href="https://fde-apparel.chcc.blog/" target="_blank" rel="noopener">▶ 立即在线演示</a>
+    <button class="btn-trial" onclick="openTrial()">📝 申请试用</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  FDE 演示环境 · 统一演示账号 <b>demo</b> · <a href="/fde/">FDE 项目集合</a> · <a href="https://chcc.blog/">chcc.blog</a>
+</footer>
+
+<button class="fab" onclick="openTrial()">📝 申请试用</button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="截图预览">
+  <button class="lb-x" onclick="lbClose()" aria-label="关闭">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbStep(-1,event)" aria-label="上一张">←</button>
+  <img id="lbimg" alt="">
+  <button class="lb-nav lb-next" onclick="lbStep(1,event)" aria-label="下一张">→</button>
+  <div class="lb-cap" id="lbcap"></div>
+</div>
+
+<div class="modal" id="trial" role="dialog" aria-modal="true" aria-labelledby="trial-title">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeTrial()" aria-label="关闭">✕</button>
+    <h4 id="trial-title"><span class="dot"></span>申请试用 · 服装行业中台</h4>
+    <p class="lead">请发邮件到 <b>39189996@qq.com</b></p>
+    <p class="sub">复制下方邮件模板，填好公司与联系方式发送即可，我们会在 1 个工作日内回复。</p>
+    <div class="tpl" id="tpl"></div>
+    <div class="modal-actions">
+      <button class="btn-copy" id="btnCopy" onclick="copyTpl()">📋 一键复制邮件模板</button>
+      <a class="btn-mail" id="btnMail" href="mailto:39189996@qq.com">✉️ 直接写邮件</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TITLE = '服装行业中台';
+const SUBJECT = "FDE 行业中台 · 申请试用：" + TITLE;
+const TPL = '收件：39189996@qq.com\n主题：FDE 行业中台 · 申请试用\n\n您好！\n\n我在 chcc.blog「FDE 项目集合」看到了行业数字化中台在线演示，希望申请试用，并了解完整版功能与报价。\n\n【关注的系统】（保留关注的，删掉其余即可）\n□ 外贸业务中台      □ 电商运营中台      □ 物流货代中台\n□ 快消分销中台      □ 业财一体中台      □ 全模块 ERP\n□ 智能产线中台      □ 半导体封测中台    □ 服装行业中台\n□ 建筑工程中台      □ 律所业务中台      □ 智能律所 Pro\n□ 智能教务中台      □ 智能招聘中台      □ 餐饮连锁中台\n□ 餐饮 Palantir 版  □ AI 增强版（外贸/律所/电商/招聘/餐饮）\n\n【我的信息】\n公司 / 团队：\n姓名 / 职务：\n电话 / 微信：\n期望试用范围与人数：\n\n谢谢！';
+
+document.getElementById("tpl").textContent = TPL;
+document.getElementById("btnMail").href =
+  "mailto:39189996@qq.com?subject=" + encodeURIComponent(SUBJECT) +
+  "&body=" + encodeURIComponent(TPL);
+
+const trial = document.getElementById("trial");
+function openTrial() { trial.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeTrial() { trial.classList.remove("open"); document.body.style.overflow = ""; }
+trial.addEventListener("click", e => { if (e.target === trial) closeTrial(); });
+
+async function copyTpl() {
+  const btn = document.getElementById("btnCopy");
+  let ok = false;
+  try { await navigator.clipboard.writeText(TPL); ok = true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = TPL; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+  }
+  if (ok) {
+    btn.textContent = "✓ 已复制，去邮箱粘贴发送"; btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "📋 一键复制邮件模板"; btn.classList.remove("ok"); }, 2500);
+  }
+}
+
+/* ===== 灯箱 ===== */
+const shots = [...document.querySelectorAll(".shot img")];
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbcap = document.getElementById("lbcap");
+let cur = 0;
+function lbShow(i) {
+  cur = (i + shots.length) % shots.length;
+  const s = shots[cur];
+  lbimg.src = s.currentSrc || s.src;
+  lbcap.textContent = (s.alt || "") + " · " + (cur + 1) + "/" + shots.length;
+  lb.classList.add("open"); document.body.style.overflow = "hidden";
+}
+function lbClose() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+function lbStep(d, e) { e && e.stopPropagation(); lbShow(cur + d); }
+shots.forEach((img, i) => img.addEventListener("click", () => lbShow(i)));
+lb.addEventListener("click", e => { if (e.target === lb || e.target === lbimg) lbClose(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { lbClose(); closeTrial(); }
+  if (lb.classList.contains("open")) {
+    if (e.key === "ArrowLeft") lbShow(cur - 1);
+    if (e.key === "ArrowRight") lbShow(cur + 1);
+  }
+});
+</script>
+</body>
+</html>

@@ -53,11 +53,12 @@
   .group h3 i { width:4px; height:15px; border-radius:2px; background:var(--hue,var(--accent)); flex-shrink:0; }
   .group h3 .cnt { font-size:11px; font-weight:600; color:var(--muted); background:#e8edf3; border-radius:999px; padding:1px 8px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:14px; }
-  .app-card { display:flex; flex-direction:column; gap:10px; background:var(--card); border:1px solid var(--line);
-    border-radius:var(--r); padding:16px 16px 12px; text-decoration:none; color:var(--txt); box-shadow:var(--sh);
-    transition:transform .15s,box-shadow .15s,border-color .15s; position:relative; }
+  .app-card { background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r); padding:16px 16px 12px; box-shadow:var(--sh);
+    transition:transform .15s,box-shadow .15s,border-color .15s; position:relative; display:flex; flex-direction:column; }
   .app-card:hover { transform:translateY(-3px); border-color:var(--hue,var(--accent));
     box-shadow:0 2px 4px rgba(15,23,42,.06),0 12px 28px rgba(15,23,42,.1); }
+  .app-main { display:flex; flex-direction:column; gap:10px; color:var(--txt); text-decoration:none; }
   .app-card .go { position:absolute; right:14px; top:14px; font-size:12px; color:var(--faint); opacity:0; transition:opacity .15s; }
   .app-card:hover .go { opacity:1; color:var(--hue,var(--accent)); }
   .app-ico { width:40px; height:40px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
@@ -71,7 +72,12 @@
     border:1px solid var(--line); border-radius:5px; padding:2px 7px; }
   .app-meta .badge-ai { font-size:10.5px; font-weight:650; color:#b45309; background:#fff7ed; border:1px solid #fed7aa;
     border-radius:999px; padding:1px 8px; }
-  .app-meta .enter { font-size:11.5px; color:var(--faint); margin-left:auto; }
+  .app-links { margin-left:auto; display:flex; gap:6px; }
+  .lk { font:11.5px/1.4 inherit; font-weight:600; text-decoration:none; border-radius:6px; padding:3px 10px;
+    border:1px solid var(--line-2); color:var(--muted); transition:all .15s; white-space:nowrap; }
+  .lk-doc:hover { color:var(--hue,var(--accent)); border-color:currentColor; background:#fff; }
+  .lk-demo { color:#fff; background:linear-gradient(135deg,#3b82f6,#2563eb); border-color:transparent; }
+  .lk-demo:hover { filter:brightness(1.1); }
 
   footer { text-align:center; font-size:12px; color:var(--faint); padding:8px 20px 34px; }
   footer a { color:var(--muted); }
@@ -135,10 +141,11 @@
 <section class="hero">
   <div class="hero-in">
     <h1>21 套行业数字化中台 · 在线演示</h1>
-    <p>覆盖外贸、电商、物流、快消、业财、制造、半导体、服装、建筑、律所、教务、招聘、餐饮等行业：点击卡片进入对应系统，首次进入使用统一演示账号登录（每个系统独立会话，12 小时有效）。</p>
+    <p>覆盖外贸、电商、物流、快消、业财、制造、半导体、服装、建筑、律所、教务、招聘、餐饮等行业：点击卡片查看图文产品介绍，「▶ 演示」直接进入系统（统一演示账号登录，每个系统独立会话，12 小时有效）。</p>
     <div class="hero-chips">
       <span class="chip">项目 <b>21</b></span>
       <span class="chip">行业 <b>13+</b></span>
+      <span class="chip">图文介绍 <b>21 篇</b></span>
       <span class="chip">AI 增强版 <b>5</b></span>
       <span class="chip">统一账号 <b>demo</b></span>
       <span class="chip">会话 12 小时</span>
@@ -195,33 +202,33 @@ const ICONS = {
 
 const GROUPS = [
   { name: "外贸 · 零售 · 业财", hue: "#2563eb", items: [
-    { ico: "erp",   sub: "fde-erp",      name: "外贸业务中台",   desc: "线索询盘 · 报价订单 · 出运单证 · 退税结汇" },
-    { ico: "shop",  sub: "fde-shop",     name: "电商运营中台",   desc: "补货结算 · 广告投放 · 会员触达" },
-    { ico: "tms",   sub: "fde-tms",      name: "物流货代中台",   desc: "舱位信用 · 危险品守卫 · 三单一致" },
-    { ico: "fmcg",  sub: "fde-fmcg",     name: "快消分销中台",   desc: "批次效期 FEFO · 促销价盘 · 串货稽查" },
-    { ico: "fin",   sub: "fde-fin",      name: "业财一体中台",   desc: "负库存守卫 · 发票查重 · 月末结账五连闸" },
-    { ico: "erpf",  sub: "fde-console",  name: "全模块 ERP",     desc: "产供销存财一体 · 本体驾驶舱 · 逆向质检" }
+    { slug: "erp",      ico: "erp",   sub: "fde-erp",      name: "外贸业务中台",   desc: "线索询盘 · 报价订单 · 出运单证 · 退税结汇" },
+    { slug: "shop",     ico: "shop",  sub: "fde-shop",     name: "电商运营中台",   desc: "补货结算 · 广告投放 · 会员触达" },
+    { slug: "tms",      ico: "tms",   sub: "fde-tms",      name: "物流货代中台",   desc: "舱位信用 · 危险品守卫 · 三单一致" },
+    { slug: "fmcg",     ico: "fmcg",  sub: "fde-fmcg",     name: "快消分销中台",   desc: "批次效期 FEFO · 促销价盘 · 串货稽查" },
+    { slug: "fin",      ico: "fin",   sub: "fde-fin",      name: "业财一体中台",   desc: "负库存守卫 · 发票查重 · 月末结账五连闸" },
+    { slug: "console",  ico: "erpf",  sub: "fde-console",  name: "全模块 ERP",     desc: "产供销存财一体 · 本体驾驶舱 · 逆向质检" }
   ]},
   { name: "制造 · 工程 · 行业纵深", hue: "#0d9488", items: [
-    { ico: "mes",   sub: "fde-mes",      name: "智能产线中台",     desc: "BOM / MRP · 齐套核算 · IQC/OQC 闸门" },
-    { ico: "semi",  sub: "fde-semi",     name: "半导体封测中台",   desc: "批次 traveler · 腔体漂移 · 同炉批追溯" },
-    { ico: "ap",    sub: "fde-apparel",  name: "服装行业中台",     desc: "四域合一 · G16 信用守卫 · 预警扫描" },
-    { ico: "pm",    sub: "fde-pm",       name: "建筑工程中台",     desc: "前置链 · 限额领料 · 工资三步链" }
+    { slug: "mes",      ico: "mes",   sub: "fde-mes",      name: "智能产线中台",     desc: "BOM / MRP · 齐套核算 · IQC/OQC 闸门" },
+    { slug: "semi",     ico: "semi",  sub: "fde-semi",     name: "半导体封测中台",   desc: "批次 traveler · 腔体漂移 · 同炉批追溯" },
+    { slug: "apparel",  ico: "ap",    sub: "fde-apparel",  name: "服装行业中台",     desc: "四域合一 · G16 信用守卫 · 预警扫描" },
+    { slug: "pm",       ico: "pm",    sub: "fde-pm",       name: "建筑工程中台",     desc: "前置链 · 限额领料 · 工资三步链" }
   ]},
   { name: "专业服务 · 生活服务", hue: "#7c3aed", items: [
-    { ico: "law",    sub: "fde-law",        name: "律所业务中台",        desc: "利冲闸门 · 计时审批 · 回款账龄" },
-    { ico: "lawpro", sub: "fde-law-pro",    name: "智能律所 Pro",        desc: "立案四闸门 · 风险代理红线 · 用印链" },
-    { ico: "edu",    sub: "fde-edu",        name: "智能教务中台",        desc: "排课冲突 · 缴费计划 · 家校沟通" },
-    { ico: "hr",     sub: "fde-hr",         name: "智能招聘中台",        desc: "排期冲突 · 入职计划 · 渠道预算" },
-    { ico: "rst",    sub: "fde-rst",        name: "餐饮连锁中台",        desc: "桌台状态机 · 外卖骑手 · FEFO 批次", path: "/ui" },
-    { ico: "rstp",   sub: "fde-palantir",   name: "餐饮 · Palantir 版",  desc: "本体注册表 · 动作引擎 · 备货优化", path: "/ui" }
+    { slug: "law",         ico: "law",    sub: "fde-law",        name: "律所业务中台",        desc: "利冲闸门 · 计时审批 · 回款账龄" },
+    { slug: "law-pro",     ico: "lawpro", sub: "fde-law-pro",    name: "智能律所 Pro",        desc: "立案四闸门 · 风险代理红线 · 用印链" },
+    { slug: "edu",         ico: "edu",    sub: "fde-edu",        name: "智能教务中台",        desc: "排课冲突 · 缴费计划 · 家校沟通" },
+    { slug: "hr",          ico: "hr",     sub: "fde-hr",         name: "智能招聘中台",        desc: "排期冲突 · 入职计划 · 渠道预算" },
+    { slug: "rst",         ico: "rst",    sub: "fde-rst",        name: "餐饮连锁中台",        desc: "桌台状态机 · 外卖骑手 · FEFO 批次", path: "/ui" },
+    { slug: "palantir",    ico: "rstp",   sub: "fde-palantir",   name: "餐饮 · Palantir 版",  desc: "本体注册表 · 动作引擎 · 备货优化", path: "/ui" }
   ]},
   { name: "AI 增强版", hue: "#d97706", items: [
-    { ico: "erp",    sub: "fde-trade",        name: "外贸业务中台 · AI 版",       desc: "外贸业务中台的 AI 增强版本", ai: true },
-    { ico: "lawpro", sub: "fde-law-pro-ai",   name: "智能律所 Pro AI",            desc: "智能律所 Pro 的 AI 增强版本", ai: true },
-    { ico: "shop",   sub: "fde-shop-ai",      name: "电商运营中台 AI · Mini Shop AI", desc: "电商运营中台的 AI 增强版本", ai: true },
-    { ico: "hr",     sub: "fde-hr-ai",        name: "智能招聘中台 · Mini HR AI",  desc: "智能招聘中台的 AI 增强版本", ai: true },
-    { ico: "rstp",   sub: "fde-palantir-ai",  name: "本体驱动餐饮决策平台",       desc: "mini-rst-p-ai · Palantir 范式 AI 平台", ai: true, path: "/ui" }
+    { slug: "trade",       ico: "erp",    sub: "fde-trade",        name: "外贸业务中台 · AI 版",  desc: "内置 AI 助手：说句人话就能查订单、问经营、查制度", ai: true },
+    { slug: "law-pro-ai",  ico: "lawpro", sub: "fde-law-pro-ai",   name: "智能律所 Pro AI",       desc: "26 模块全案平台 + 会查案件数据、懂律所制度的内置 AI", ai: true },
+    { slug: "shop-ai",     ico: "shop",   sub: "fde-shop-ai",      name: "电商运营中台 AI",       desc: "AI 运营助手：说句人话就能查经营数据、问运营制度", ai: true },
+    { slug: "hr-ai",       ico: "hr",     sub: "fde-hr-ai",        name: "智能招聘中台 AI",       desc: "招聘全流程数字化 + 内置 AI：问一句就知道招聘进展", ai: true },
+    { slug: "palantir-ai", ico: "rstp",   sub: "fde-palantir-ai",  name: "本体驱动餐饮决策平台",  desc: "本体范式 + 内置 AI：会查数据、懂审批、通本体", ai: true, path: "/ui" }
   ]}
 ];
 
@@ -232,16 +239,21 @@ document.getElementById("groups").innerHTML = GROUPS.map(gr => `
   <section class="group" style="--hue:${gr.hue}">
     <h3><i></i>${gr.name}<span class="cnt">${gr.items.length}</span></h3>
     <div class="grid">${gr.items.map(a => `
-      <a class="app-card" href="https://${a.sub}.chcc.blog${a.path || "/"}">
-        <span class="go">进入 →</span>
-        <div class="app-ico"><svg viewBox="0 0 24 24">${ICONS[a.ico] || ICONS._default}</svg></div>
-        <div class="app-body"><b>${a.name}</b><span>${a.desc}</span></div>
+      <div class="app-card">
+        <a class="app-main" href="/fde/${a.slug}/">
+          <span class="go">介绍 →</span>
+          <div class="app-ico"><svg viewBox="0 0 24 24">${ICONS[a.ico] || ICONS._default}</svg></div>
+          <div class="app-body"><b>${a.name}</b><span>${a.desc}</span></div>
+        </a>
         <div class="app-meta">
           <span class="sub">${a.sub}.chcc.blog</span>
           ${a.ai ? '<span class="badge-ai">🤖 AI</span>' : ""}
-          <span class="enter">点击进入（统一账号登录）</span>
+          <span class="app-links">
+            <a class="lk lk-doc" href="/fde/${a.slug}/">📖 介绍</a>
+            <a class="lk lk-demo" href="https://${a.sub}.chcc.blog${a.path || "/"}" target="_blank" rel="noopener">▶ 演示</a>
+          </span>
         </div>
-      </a>`).join("")}
+      </div>`).join("")}
     </div>
   </section>`).join("");
 
