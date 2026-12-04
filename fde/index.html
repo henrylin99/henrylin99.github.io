@@ -35,9 +35,9 @@
   /* ===== Hero ===== */
   .hero { background:linear-gradient(160deg,#0b1220,#101a30); color:#fff; padding:34px 26px 38px; position:relative; overflow:hidden; }
   .hero::before { content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%;
-    background:radial-gradient(circle,rgba(37,99,235,.28),transparent 65%); }
+    background:radial-gradient(circle,rgba(37,99,235,.28),transparent 65%); pointer-events:none; }
   .hero::after { content:""; position:absolute; left:-90px; bottom:-180px; width:360px; height:360px; border-radius:50%;
-    background:radial-gradient(circle,rgba(20,184,166,.16),transparent 65%); }
+    background:radial-gradient(circle,rgba(20,184,166,.16),transparent 65%); pointer-events:none; }
   .hero-in { max-width:1180px; margin:0 auto; position:relative; }
   .hero h1 { font-size:24px; font-weight:700; letter-spacing:.01em; }
   .hero p { margin-top:6px; font-size:13.5px; color:#a8b7cf; max-width:680px; }
@@ -78,6 +78,45 @@
   footer b { color:var(--muted); font-weight:600; }
 
   @media(max-width:720px) { .topbar { padding:0 14px; } #today { display:none; } main { padding:20px 14px; } }
+
+  /* ===== 申请试用 ===== */
+  .hero-cta { display:flex; align-items:center; gap:14px; margin-top:22px; flex-wrap:wrap; }
+  .btn-trial { appearance:none; border:none; cursor:pointer; font:inherit; font-size:14.5px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:10px; padding:11px 28px;
+    box-shadow:0 4px 14px rgba(37,99,235,.4); transition:transform .15s,box-shadow .15s; }
+  .btn-trial:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(37,99,235,.45); }
+  .cta-note { font-size:12.5px; color:#8fa3c0; }
+  .fab { position:fixed; right:22px; bottom:22px; z-index:200; appearance:none; border:none; cursor:pointer;
+    font:inherit; font-size:13.5px; font-weight:650; color:#fff; background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    border-radius:999px; padding:12px 22px; box-shadow:0 6px 20px rgba(37,99,235,.45);
+    display:flex; align-items:center; gap:8px; transition:transform .15s,box-shadow .15s; }
+  .fab:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(37,99,235,.5); }
+
+  .modal { position:fixed; inset:0; z-index:300; background:rgba(15,23,42,.55); backdrop-filter:blur(3px);
+    display:none; align-items:flex-start; justify-content:center; padding:6vh 16px 16px; overflow:auto; }
+  .modal.open { display:flex; }
+  .modal-card { background:#fff; border-radius:16px; max-width:560px; width:100%; padding:26px 26px 22px;
+    box-shadow:0 24px 64px rgba(15,23,42,.35); position:relative; animation:pop .18s ease-out; }
+  @keyframes pop { from { transform:translateY(10px) scale(.98); opacity:0; } to { transform:none; opacity:1; } }
+  .modal-card h4 { font-size:17px; font-weight:700; display:flex; align-items:center; gap:9px; }
+  .modal-card h4 .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .modal-card .lead { margin-top:10px; font-size:14px; }
+  .modal-card .lead b { color:var(--accent); font-size:15px; }
+  .modal-card .sub { margin-top:4px; font-size:12px; color:var(--muted); }
+  .tpl { margin-top:14px; background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px 14px;
+    font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; color:#334155; white-space:pre-wrap; word-break:break-word; max-height:300px; overflow:auto; }
+  .modal-actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .btn-copy { appearance:none; border:none; cursor:pointer; font:inherit; font-size:13px; font-weight:650; color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8); border-radius:9px; padding:9px 18px; transition:filter .15s; }
+  .btn-copy:hover { filter:brightness(1.08); }
+  .btn-copy.ok { background:linear-gradient(135deg,#16a34a,#15803d); }
+  .btn-mail { appearance:none; cursor:pointer; font:inherit; font-size:13px; font-weight:600; color:var(--accent);
+    background:#fff; border:1px solid #93c5fd; border-radius:9px; padding:9px 18px; text-decoration:none; transition:background .15s; }
+  .btn-mail:hover { background:var(--accent-soft); }
+  .modal-close { position:absolute; right:14px; top:14px; appearance:none; border:none; background:none; cursor:pointer;
+    font-size:18px; color:var(--faint); width:30px; height:30px; border-radius:8px; }
+  .modal-close:hover { background:#f1f5f9; color:var(--txt); }
+  @media(max-width:720px) { .modal-card { padding:20px 16px 16px; } .fab { right:14px; bottom:14px; } }
 </style>
 </head>
 <body>
@@ -104,6 +143,10 @@
       <span class="chip">统一账号 <b>demo</b></span>
       <span class="chip">会话 12 小时</span>
     </div>
+    <div class="hero-cta">
+      <button class="btn-trial" onclick="openTrial()">📝 申请试用</button>
+      <span class="cta-note">提交申请，获取完整版演示与报价</span>
+    </div>
   </div>
 </section>
 
@@ -112,6 +155,22 @@
 <footer>
   FDE 演示环境 · 统一演示账号 <b>demo</b> · 演示数据存储于本机环境 · <a href="https://chcc.blog/">chcc.blog</a>
 </footer>
+
+<button class="fab" onclick="openTrial()">📝 申请试用</button>
+
+<div class="modal" id="trial" role="dialog" aria-modal="true" aria-labelledby="trial-title">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeTrial()" aria-label="关闭">✕</button>
+    <h4 id="trial-title"><span class="dot"></span>申请试用</h4>
+    <p class="lead">请发邮件到 <b>39189996@qq.com</b></p>
+    <p class="sub">复制下方邮件模板，填好公司与联系方式发送即可，我们会在 1 个工作日内回复。</p>
+    <div class="tpl" id="tpl"></div>
+    <div class="modal-actions">
+      <button class="btn-copy" id="btnCopy" onclick="copyTpl()">📋 一键复制邮件模板</button>
+      <a class="btn-mail" id="btnMail" href="mailto:39189996@qq.com">✉️ 直接写邮件</a>
+    </div>
+  </div>
+</div>
 
 <script>
 const ICONS = {
@@ -185,6 +244,58 @@ document.getElementById("groups").innerHTML = GROUPS.map(gr => `
       </a>`).join("")}
     </div>
   </section>`).join("");
+
+/* ===== 申请试用 ===== */
+const TPL = `收件：39189996@qq.com
+主题：FDE 行业中台 · 申请试用
+
+您好！
+
+我在 chcc.blog「FDE 项目集合」看到了行业数字化中台在线演示，希望申请试用，并了解完整版功能与报价。
+
+【关注的系统】（保留关注的，删掉其余即可）
+□ 外贸业务中台      □ 电商运营中台      □ 物流货代中台
+□ 快消分销中台      □ 业财一体中台      □ 全模块 ERP
+□ 智能产线中台      □ 半导体封测中台    □ 服装行业中台
+□ 建筑工程中台      □ 律所业务中台      □ 智能律所 Pro
+□ 智能教务中台      □ 智能招聘中台      □ 餐饮连锁中台
+□ 餐饮 Palantir 版  □ AI 增强版（外贸/律所/电商/招聘/餐饮）
+
+【我的信息】
+公司 / 团队：
+姓名 / 职务：
+电话 / 微信：
+期望试用范围与人数：
+
+谢谢！`;
+
+document.getElementById("tpl").textContent = TPL;
+document.getElementById("btnMail").href =
+  "mailto:39189996@qq.com?subject=" + encodeURIComponent("FDE 行业中台 · 申请试用") +
+  "&body=" + encodeURIComponent(TPL);
+
+const trial = document.getElementById("trial");
+function openTrial() { trial.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeTrial() { trial.classList.remove("open"); document.body.style.overflow = ""; }
+trial.addEventListener("click", e => { if (e.target === trial) closeTrial(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTrial(); });
+
+async function copyTpl() {
+  const btn = document.getElementById("btnCopy");
+  let ok = false;
+  try { await navigator.clipboard.writeText(TPL); ok = true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = TPL; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+  }
+  if (ok) {
+    btn.textContent = "✓ 已复制，去邮箱粘贴发送"; btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "📋 一键复制邮件模板"; btn.classList.remove("ok"); }, 2500);
+  }
+}
 </script>
 </body>
 </html>
