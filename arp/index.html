@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 原生量化研究平台（ARP）</title>
-<meta name="description" content="AI 原生量化研究平台（ARP）：让 AI 像研究员一样自主探索，且每一步都可评测、可复现。研究产出与公开演示陆续在此上线。">
+<meta name="description" content="AI 原生量化研究平台（ARP）：让 AI 像研究员一样自主探索，且每一步都可评测、可复现。《ARP 项目介绍》与《Factor Intelligence 系统核心指南》两份研究文档可在线阅读。">
 <meta name="theme-color" content="#6d28d9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='PingFang SC,sans-serif' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <style>
@@ -48,14 +48,32 @@
     border-radius:999px; padding:5px 14px; white-space:nowrap; }
   .chip b { color:#fff; font-weight:650; }
 
-  /* ===== 正文占位 ===== */
-  main { max-width:880px; margin:0 auto; padding:34px 26px 10px; }
-  .note { border:1px dashed var(--line-2); border-radius:var(--r); background:var(--card); box-shadow:var(--sh);
-    text-align:center; padding:44px 26px; color:var(--muted); font-size:13.5px; }
-  .note .ico { width:44px; height:44px; margin:0 auto 14px; border-radius:12px; background:var(--accent-soft); color:var(--accent);
+  /* ===== 研究文档 ===== */
+  main { max-width:960px; margin:0 auto; padding:38px 26px 10px; }
+  .sec-title { font-size:20px; font-weight:700; letter-spacing:.01em; }
+  .sec-lead { font-size:13px; color:var(--muted); margin:6px 0 20px; }
+  .docs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .doc-card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh);
+    padding:22px 22px 20px; display:flex; flex-direction:column;
+    transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .doc-card:hover { transform:translateY(-3px); border-color:#c4b5fd;
+    box-shadow:0 2px 4px rgba(22,20,43,.06),0 12px 28px rgba(22,20,43,.1); }
+  .doc-head { display:flex; align-items:flex-start; gap:13px; }
+  .doc-ico { width:42px; height:42px; border-radius:11px; flex:none; background:var(--accent-soft); color:var(--accent);
     display:flex; align-items:center; justify-content:center; }
-  .note .ico svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .note b { color:var(--txt); font-weight:650; }
+  .doc-ico svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .doc-head b { font-size:15px; font-weight:650; line-height:1.45; }
+  .doc-card .desc { margin-top:12px; font-size:12.5px; color:var(--muted); line-height:1.7; }
+  .doc-meta { margin-top:12px; display:flex; gap:7px; flex-wrap:wrap; }
+  .doc-meta span { font:11px/1.4 ui-monospace,SFMono-Regular,monospace; color:var(--faint); background:#f1eff9;
+    border:1px solid var(--line); border-radius:5px; padding:2px 8px; }
+  .doc-actions { margin-top:auto; padding-top:16px; display:flex; gap:9px; flex-wrap:wrap; }
+  .btn-doc { font:12.5px/1.4 inherit; font-weight:650; text-decoration:none; border-radius:8px; padding:8px 16px; transition:all .15s; }
+  .btn-read { color:#fff; background:linear-gradient(135deg,#8b5cf6,#6d28d9); }
+  .btn-read:hover { filter:brightness(1.08); }
+  .btn-dl { color:var(--accent); background:#fff; border:1px solid #c4b5fd; }
+  .btn-dl:hover { background:var(--accent-soft); }
+  .more-note { margin-top:20px; font-size:12px; color:var(--faint); text-align:center; }
 
   footer { text-align:center; font-size:12px; color:var(--faint); padding:26px 20px 40px; }
   footer a { color:var(--muted); }
@@ -89,13 +107,42 @@
 </section>
 
 <main>
-  <div class="note">
-    <span class="ico" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-    </span>
-    <b>栏目内容建设中</b><br>
-    研究产出、方法说明与公开演示将陆续在此上线。
+  <h2 class="sec-title">研究文档</h2>
+  <p class="sec-lead">平台全景与因子研究体系的系统说明，浏览器内直接在线阅读，无需下载。</p>
+  <div class="docs-grid">
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+        </span>
+        <b>ARP 项目介绍：AI 原生量化研究平台</b>
+      </div>
+      <p class="desc">平台全景：六大核心概念（Research Workflow / Experiment / Evaluation / Benchmark / Reproducibility / Domain Knowledge）、Research as Code 四大工程支柱，以及工程成熟度——161 个 MCP 研究工具、2,700+ 自动化测试用例、26 页 Web 研究终端。</p>
+      <div class="doc-meta"><span>12 页</span><span>2.1 MB</span><span>PDF · 横版</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-platform">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-platform.pdf" download>⬇ 下载原文</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>
+        </span>
+        <b>Factor Intelligence 系统核心指南</b>
+      </div>
+      <p class="desc">A 股因子研究全链路增强层：意图驱动的四层智能管道（意图解析 → 检索 / 组合 / 创建 → 综合评估 → 资产入库），覆盖约 403 个基础因子（自建 63 · Alpha158 · Alpha191）与统一 Parquet 存储底座。</p>
+      <div class="doc-meta"><span>14 页</span><span>2.0 MB</span><span>PDF · 横版</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=factor-intelligence">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/factor-intelligence.pdf" download>⬇ 下载原文</a>
+      </div>
+    </div>
+
   </div>
+  <p class="more-note">更多研究产出（方法说明、公开演示、研究结果链接）将陆续在此上线。</p>
 </main>
 
 <footer>
