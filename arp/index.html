@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 原生量化研究平台（ARP）</title>
+<meta name="description" content="AI 原生量化研究平台（ARP）：让 AI 像研究员一样自主探索，且每一步都可评测、可复现。研究产出与公开演示陆续在此上线。">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='PingFang SC,sans-serif' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg:#f5f4fb; --card:#fff; --line:#e4e2f0; --line-2:#c9c4e2;
+    --txt:#16142b; --muted:#625d80; --faint:#8e89a8;
+    --accent:#6d28d9; --accent-2:#8b5cf6; --accent-soft:#f2eeff;
+    --r:12px; --r-sm:8px; --sh:0 1px 2px rgba(22,20,43,.05),0 4px 16px rgba(22,20,43,.05);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; }
+
+  /* ===== 顶栏 ===== */
+  .topbar { position:sticky; top:0; z-index:100; height:56px; background:rgba(255,255,255,.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; padding:0 26px; }
+  .brand { display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--txt); }
+  .brand .mark { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#8b5cf6,#4c1d95); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; box-shadow:0 2px 8px rgba(109,40,217,.3); }
+  .brand b { display:block; font-size:14.5px; line-height:1.25; }
+  .brand small { display:block; font-size:11px; color:var(--muted); }
+  .topbar-meta { margin-left:auto; display:flex; align-items:center; }
+  a.back { font-size:12.5px; color:var(--muted); text-decoration:none; border:1px solid var(--line-2); border-radius:var(--r-sm);
+    padding:5px 12px; transition:all .15s; white-space:nowrap; }
+  a.back:hover { color:var(--accent); border-color:#c4b5fd; background:var(--accent-soft); }
+
+  /* ===== Hero ===== */
+  .hero { background:linear-gradient(160deg,#100c22,#1a1435); color:#fff; padding:74px 26px 78px; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; right:-120px; top:-140px; width:440px; height:440px; border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.32),transparent 65%); pointer-events:none; }
+  .hero::after { content:""; position:absolute; left:-90px; bottom:-180px; width:380px; height:380px; border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.14),transparent 65%); pointer-events:none; }
+  .hero-in { max-width:880px; margin:0 auto; position:relative; }
+  .kicker { display:inline-flex; align-items:center; gap:8px; font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:.22em; color:#c4b5fd; background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.35);
+    border-radius:999px; padding:7px 16px; }
+  .kicker::before { content:""; width:6px; height:6px; border-radius:50%; background:#a78bfa; box-shadow:0 0 0 4px rgba(167,139,250,.18); }
+  .hero h1 { margin-top:22px; font-size:clamp(26px,4.6vw,38px); font-weight:750; letter-spacing:.01em; line-height:1.28; }
+  .hero .lead { margin-top:14px; font-size:15.5px; color:#b3aed0; max-width:620px; line-height:1.85; }
+  .hero-chips { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .chip { font-size:12px; color:#c9c3e6; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:999px; padding:5px 14px; white-space:nowrap; }
+  .chip b { color:#fff; font-weight:650; }
+
+  /* ===== 正文占位 ===== */
+  main { max-width:880px; margin:0 auto; padding:34px 26px 10px; }
+  .note { border:1px dashed var(--line-2); border-radius:var(--r); background:var(--card); box-shadow:var(--sh);
+    text-align:center; padding:44px 26px; color:var(--muted); font-size:13.5px; }
+  .note .ico { width:44px; height:44px; margin:0 auto 14px; border-radius:12px; background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; }
+  .note .ico svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .note b { color:var(--txt); font-weight:650; }
+
+  footer { text-align:center; font-size:12px; color:var(--faint); padding:26px 20px 40px; }
+  footer a { color:var(--muted); }
+
+  @media(max-width:720px) { .topbar { padding:0 14px; } .hero { padding:52px 18px 56px; } main { padding:24px 14px 6px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="./">
+    <span class="mark">A</span>
+    <span><b>AI 原生量化研究平台</b><small>ARP · AI Research Platform</small></span>
+  </a>
+  <div class="topbar-meta">
+    <a class="back" href="https://chcc.blog/">← chcc.blog</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="kicker">AI RESEARCH PLATFORM</span>
+    <h1>AI 原生量化研究平台（ARP）</h1>
+    <p class="lead">让 AI 像研究员一样自主探索，且每一步都可评测、可复现。</p>
+    <div class="hero-chips">
+      <span class="chip"><b>自主探索</b></span>
+      <span class="chip"><b>每步可评测</b></span>
+      <span class="chip"><b>过程可复现</b></span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="note">
+    <span class="ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    </span>
+    <b>栏目内容建设中</b><br>
+    研究产出、方法说明与公开演示将陆续在此上线。
+  </div>
+</main>
+
+<footer>
+  ARP · AI Research Platform · <a href="https://chcc.blog/">chcc.blog</a>
+</footer>
+
+</body>
+</html>
