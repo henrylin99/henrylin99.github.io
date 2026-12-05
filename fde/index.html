@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FDE 项目集合 · 行业数字化中台导航</title>
-<meta name="description" content="FDE 项目集合：21 套行业数字化中台在线演示统一导航 — 外贸 / 电商 / 物流 / 快消 / 业财 / 制造 / 半导体 / 服装 / 建筑 / 律所 / 教务 / 招聘 / 餐饮等业务中台与 AI 增强版，统一演示账号体验。">
+<meta name="description" content="FDE 项目集合：15 套行业数字化中台在线演示统一导航 — 物流 / 快消 / 全模块 ERP / 制造 / 半导体 / 服装 / 建筑 / 律所 / 教务等业务中台与 AI 增强版，统一演示账号体验。">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='PingFang SC,sans-serif' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <style>
@@ -140,12 +140,12 @@
 
 <section class="hero">
   <div class="hero-in">
-    <h1>21 套行业数字化中台 · 在线演示</h1>
-    <p>覆盖外贸、电商、物流、快消、业财、制造、半导体、服装、建筑、律所、教务、招聘、餐饮等行业：点击卡片查看图文产品介绍，「▶ 演示」直接进入系统（统一演示账号登录，每个系统独立会话，12 小时有效）。</p>
+    <h1>15 套行业数字化中台 · 在线演示</h1>
+    <p>覆盖物流、快消、业财全模块、制造、半导体、服装、建筑、律所、教务等行业，另有外贸 / 电商 / 招聘 / 餐饮的 AI 增强版：点击卡片查看图文产品介绍，「▶ 演示」直接进入系统（统一演示账号登录，每个系统独立会话，12 小时有效）。</p>
     <div class="hero-chips">
-      <span class="chip">项目 <b>21</b></span>
+      <span class="chip">项目 <b>15</b></span>
       <span class="chip">行业 <b>13+</b></span>
-      <span class="chip">图文介绍 <b>21 篇</b></span>
+      <span class="chip">图文介绍 <b>15 篇</b></span>
       <span class="chip">AI 增强版 <b>5</b></span>
       <span class="chip">统一账号 <b>demo</b></span>
       <span class="chip">会话 12 小时</span>
@@ -201,12 +201,9 @@ const ICONS = {
 };
 
 const GROUPS = [
-  { name: "外贸 · 零售 · 业财", hue: "#2563eb", items: [
-    { slug: "erp",      ico: "erp",   sub: "fde-erp",      name: "外贸业务中台",   desc: "线索询盘 · 报价订单 · 出运单证 · 退税结汇" },
-    { slug: "shop",     ico: "shop",  sub: "fde-shop",     name: "电商运营中台",   desc: "补货结算 · 广告投放 · 会员触达" },
+  { name: "物流 · 分销 · 全模块", hue: "#2563eb", items: [
     { slug: "tms",      ico: "tms",   sub: "fde-tms",      name: "物流货代中台",   desc: "舱位信用 · 危险品守卫 · 三单一致" },
     { slug: "fmcg",     ico: "fmcg",  sub: "fde-fmcg",     name: "快消分销中台",   desc: "批次效期 FEFO · 促销价盘 · 串货稽查" },
-    { slug: "fin",      ico: "fin",   sub: "fde-fin",      name: "业财一体中台",   desc: "负库存守卫 · 发票查重 · 月末结账五连闸" },
     { slug: "console",  ico: "erpf",  sub: "fde-console",  name: "全模块 ERP",     desc: "产供销存财一体 · 本体驾驶舱 · 逆向质检" }
   ]},
   { name: "制造 · 工程 · 行业纵深", hue: "#0d9488", items: [
@@ -215,13 +212,10 @@ const GROUPS = [
     { slug: "apparel",  ico: "ap",    sub: "fde-apparel",  name: "服装行业中台",     desc: "四域合一 · G16 信用守卫 · 预警扫描" },
     { slug: "pm",       ico: "pm",    sub: "fde-pm",       name: "建筑工程中台",     desc: "前置链 · 限额领料 · 工资三步链" }
   ]},
-  { name: "专业服务 · 生活服务", hue: "#7c3aed", items: [
+  { name: "专业服务 · 教务", hue: "#7c3aed", items: [
     { slug: "law",         ico: "law",    sub: "fde-law",        name: "律所业务中台",        desc: "利冲闸门 · 计时审批 · 回款账龄" },
     { slug: "law-pro",     ico: "lawpro", sub: "fde-law-pro",    name: "智能律所 Pro",        desc: "立案四闸门 · 风险代理红线 · 用印链" },
-    { slug: "edu",         ico: "edu",    sub: "fde-edu",        name: "智能教务中台",        desc: "排课冲突 · 缴费计划 · 家校沟通" },
-    { slug: "hr",          ico: "hr",     sub: "fde-hr",         name: "智能招聘中台",        desc: "排期冲突 · 入职计划 · 渠道预算" },
-    { slug: "rst",         ico: "rst",    sub: "fde-rst",        name: "餐饮连锁中台",        desc: "桌台状态机 · 外卖骑手 · FEFO 批次", path: "/ui" },
-    { slug: "palantir",    ico: "rstp",   sub: "fde-palantir",   name: "餐饮 · Palantir 版",  desc: "本体注册表 · 动作引擎 · 备货优化", path: "/ui" }
+    { slug: "edu",         ico: "edu",    sub: "fde-edu",        name: "智能教务中台",        desc: "排课冲突 · 缴费计划 · 家校沟通" }
   ]},
   { name: "AI 增强版", hue: "#d97706", items: [
     { slug: "trade",       ico: "erp",    sub: "fde-trade",        name: "外贸业务中台 · AI 版",  desc: "内置 AI 助手：说句人话就能查订单、问经营、查制度", ai: true },
