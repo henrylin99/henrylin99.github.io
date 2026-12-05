@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 原生量化研究平台（ARP）</title>
-<meta name="description" content="AI 原生量化研究平台（ARP）：让 AI 像研究员一样自主探索，且每一步都可评测、可复现。《ARP 项目介绍》与《Factor Intelligence 系统核心指南》两份研究文档可在线阅读。">
+<meta name="description" content="AI 原生量化研究平台（ARP）：让 AI 像研究员一样自主探索，且每一步都可评测、可复现。平台全景、因子研究体系与工程架构的 10 份系列研究文档可在线阅读。">
 <meta name="theme-color" content="#6d28d9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='PingFang SC,sans-serif' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <style>
@@ -52,18 +52,18 @@
   main { max-width:960px; margin:0 auto; padding:38px 26px 10px; }
   .sec-title { font-size:20px; font-weight:700; letter-spacing:.01em; }
   .sec-lead { font-size:13px; color:var(--muted); margin:6px 0 20px; }
-  .docs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .docs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr)); gap:14px; }
   .doc-card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh);
-    padding:22px 22px 20px; display:flex; flex-direction:column;
+    padding:18px 18px 16px; display:flex; flex-direction:column;
     transition:transform .15s, box-shadow .15s, border-color .15s; }
   .doc-card:hover { transform:translateY(-3px); border-color:#c4b5fd;
     box-shadow:0 2px 4px rgba(22,20,43,.06),0 12px 28px rgba(22,20,43,.1); }
-  .doc-head { display:flex; align-items:flex-start; gap:13px; }
-  .doc-ico { width:42px; height:42px; border-radius:11px; flex:none; background:var(--accent-soft); color:var(--accent);
+  .doc-head { display:flex; align-items:flex-start; gap:11px; }
+  .doc-ico { width:36px; height:36px; border-radius:10px; flex:none; background:var(--accent-soft); color:var(--accent);
     display:flex; align-items:center; justify-content:center; }
-  .doc-ico svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .doc-head b { font-size:15px; font-weight:650; line-height:1.45; }
-  .doc-card .desc { margin-top:12px; font-size:12.5px; color:var(--muted); line-height:1.7; }
+  .doc-ico svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .doc-head b { font-size:14px; font-weight:650; line-height:1.45; }
+  .doc-card .desc { margin-top:10px; font-size:12px; color:var(--muted); line-height:1.65; }
   .doc-meta { margin-top:12px; display:flex; gap:7px; flex-wrap:wrap; }
   .doc-meta span { font:11px/1.4 ui-monospace,SFMono-Regular,monospace; color:var(--faint); background:#f1eff9;
     border:1px solid var(--line); border-radius:5px; padding:2px 8px; }
@@ -107,37 +107,137 @@
 </section>
 
 <main>
-  <h2 class="sec-title">研究文档</h2>
-  <p class="sec-lead">平台全景与因子研究体系的系统说明，浏览器内直接在线阅读，无需下载。</p>
+  <h2 class="sec-title">研究文档 <span style="font-size:13px;font-weight:600;color:var(--faint)">（系列 · 10 份）</span></h2>
+  <p class="sec-lead">平台全景、因子研究体系与工程架构的系列说明，浏览器内直接在线阅读，无需下载。</p>
   <div class="docs-grid">
 
     <div class="doc-card">
       <div class="doc-head">
-        <span class="doc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
-        </span>
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></span>
         <b>ARP 项目介绍：AI 原生量化研究平台</b>
       </div>
-      <p class="desc">平台全景：六大核心概念（Research Workflow / Experiment / Evaluation / Benchmark / Reproducibility / Domain Knowledge）、Research as Code 四大工程支柱，以及工程成熟度——161 个 MCP 研究工具、2,700+ 自动化测试用例、26 页 Web 研究终端。</p>
-      <div class="doc-meta"><span>12 页</span><span>2.1 MB</span><span>PDF · 横版</span></div>
+      <p class="desc">平台全景：六大核心概念、Research as Code 四大工程支柱与工程成熟度（161 个 MCP 研究工具 · 2,700+ 自动化测试）。</p>
+      <div class="doc-meta"><span>12 页</span><span>2.1 MB</span></div>
       <div class="doc-actions">
         <a class="btn-doc btn-read" href="viewer.html?doc=arp-platform">📖 在线阅读</a>
-        <a class="btn-doc btn-dl" href="docs/arp-platform.pdf" download>⬇ 下载原文</a>
+        <a class="btn-doc btn-dl" href="docs/arp-platform.pdf" download>⬇ 下载</a>
       </div>
     </div>
 
     <div class="doc-card">
       <div class="doc-head">
-        <span class="doc-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>
-        </span>
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <b>ARP 平台总览与快速指南</b>
+      </div>
+      <p class="desc">Agent + MCP + Harness 的全链路量化研究工作流与零侵入部署体系，上手总览与接入指南。</p>
+      <div class="doc-meta"><span>13 页</span><span>1.7 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-overview">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-overview.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></span>
         <b>Factor Intelligence 系统核心指南</b>
       </div>
-      <p class="desc">A 股因子研究全链路增强层：意图驱动的四层智能管道（意图解析 → 检索 / 组合 / 创建 → 综合评估 → 资产入库），覆盖约 403 个基础因子（自建 63 · Alpha158 · Alpha191）与统一 Parquet 存储底座。</p>
-      <div class="doc-meta"><span>14 页</span><span>2.0 MB</span><span>PDF · 横版</span></div>
+      <p class="desc">A 股因子研究全链路增强层：意图驱动的四层智能管道与约 403 个基础因子的资产目录、统一 Parquet 存储。</p>
+      <div class="doc-meta"><span>14 页</span><span>2.0 MB</span></div>
       <div class="doc-actions">
         <a class="btn-doc btn-read" href="viewer.html?doc=factor-intelligence">📖 在线阅读</a>
-        <a class="btn-doc btn-dl" href="docs/factor-intelligence.pdf" download>⬇ 下载原文</a>
+        <a class="btn-doc btn-dl" href="docs/factor-intelligence.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+        <b>因子资产库与受限 DSL 因子创建</b>
+      </div>
+      <p class="desc">三层资产词汇体系、策略资产域衔接及自然语言安全因子生成（Alpha Library 分层治理与生命周期）。</p>
+      <div class="doc-meta"><span>11 页</span><span>1.3 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-factor-dsl">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-factor-dsl.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+        <b>实验评测与轨迹回放体系</b>
+      </div>
+      <p class="desc">Harness 宏观指标度量、Benchmark 自动化回归与 Trace 微观逐步轨迹的确定性重放架构。</p>
+      <div class="doc-meta"><span>12 页</span><span>1.4 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-experiment-replay">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-experiment-replay.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+        <b>Research Package 与 Research Engine 架构设计</b>
+      </div>
+      <p class="desc">Research as Code 三位一体闭环：从声明式研究配方（YAML）到确定性执行流水线与可复现产物沉淀。</p>
+      <div class="doc-meta"><span>12 页</span><span>1.6 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-research-engine">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-research-engine.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+        <b>多智能体编排与盘中信号研究体系</b>
+      </div>
+      <p class="desc">确定性骨架驱动的自适应智能体：状态机控制层、声明式工作流配置与跨市场盘中研究管线。</p>
+      <div class="doc-meta"><span>10 页</span><span>1.2 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-multiagent-signal">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-multiagent-signal.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="7" rx="2"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 7.5h.01M6 16.5h.01"/></svg></span>
+        <b>工具体系与数据接入层架构全景</b>
+      </div>
+      <p class="desc">164 个 MCP 工具矩阵（162 LLM 面 + 2 程序面）、四市场零侵入 Adapter、统一路由与只读 SQL 引擎。</p>
+      <div class="doc-meta"><span>13 页</span><span>1.7 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-tools-data">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-tools-data.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+        <b>管理工具、工程规范与 Web 前端全览</b>
+      </div>
+      <p class="desc">跨模块效率套件、CLI 运维体系、生产避坑指南与全栈交互式 Web 研究终端。</p>
+      <div class="doc-meta"><span>12 页</span><span>1.4 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-admin-web">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-admin-web.pdf" download>⬇ 下载</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-head">
+        <span class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4z"/><path d="M8 8h8M8 12h5"/></svg></span>
+        <b>研报规范、经典指标库、运营环与研究收敛</b>
+      </div>
+      <p class="desc">投研输出硬规范（七条硬性纪律）、跨市场原子因子核、日度策略运营闭环与研究契约治理。</p>
+      <div class="doc-meta"><span>11 页</span><span>1.3 MB</span></div>
+      <div class="doc-actions">
+        <a class="btn-doc btn-read" href="viewer.html?doc=arp-report-governance">📖 在线阅读</a>
+        <a class="btn-doc btn-dl" href="docs/arp-report-governance.pdf" download>⬇ 下载</a>
       </div>
     </div>
 
